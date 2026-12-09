@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CV Time — пост #335</title>
+  <meta name="description" content=" Как научить модель выбирать инструменты и исправлять ошибки   В  первой части  мы посмотрели, как изображения включают в Chain of Thought. Теперь разберём чуть более сложные варианты работы с ними, к" />
+  <link rel="icon" href="../../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+
+  <link rel="canonical" href="https://ml-brand.github.io/timeforcv/static/posts/335.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="CV Time — пост #335" />
+  <meta property="og:description" content=" Как научить модель выбирать инструменты и исправлять ошибки   В  первой части  мы посмотрели, как изображения включают в Chain of Thought. Теперь разберём чуть более сложные варианты работы с ними, к" />
+  <meta property="og:image" content="https://ml-brand.github.io/timeforcv/assets/media/thumbs/335_480.webp" />
+  <meta property="og:image:alt" content="CV Time" />
+  <meta property="article:published_time" content="2026-12-09T09:43:51+00:00" />
+  <meta property="article:author" content="CV Time" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://ml-brand.github.io/timeforcv/assets/media/thumbs/335_480.webp" />
+  <link rel="stylesheet" href="../../style.css" />
+  <script src="../../metrika.js"></script>
+</head>
+<body data-index-href="../index.html">
+  <header class="header">
+    <div class="container">
+      <div class="title-grid single-title">
+        <a class="grid-avatar" href="#" target="_blank" rel="noopener">
+          <img id="channelAvatar" class="channel-avatar" src="../../assets/channel_avatar.jpg" alt="Аватар канала"  />
+        </a>
+        <div class="grid-main">
+          <div class="title-head">
+            <a class="back-link" href="../index.html">← Ко всем постам</a>
+            <a class="badge-chip" id="siteTitleWrap" href="#" target="_blank" rel="noopener"><h1 id="siteTitle">CV Time</h1></a>
+            <div class="hero-actions">
+              <a id="subscribeBtn" class="subscribe-btn" href="https://t.me/+JoULEedmHyE5MmYy" target="_blank" rel="noopener" >Подписаться</a>
+              <a class="icon-btn" href="../../post.html?id=335" aria-label="Открыть динамическую страницу поста">↺</a>
+              <button id="themeToggle" class="icon-btn" type="button" aria-label="Переключить тему"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  
+  <div id="promoBanner" class="promo-banner" hidden>
+    <div class="container promo-inner">
+      <span class="promo-text"><a href="https://t.me/addlist/5NH3RoVejEI1MGEy">Подпишись на все наши ML каналы. Они классные, отвечаем!</a></span>
+      <button id="promoClose" class="promo-close" type="button" aria-label="Скрыть плашку">×</button>
+    </div>
+  </div>
+  
+
+  <main class="container single-page">
+    <article id="postContainer" class="post post-page" data-post-id="335">
+      <div class="post-header">
+        <div class="right"><span class="post-date" data-iso-date="2026-12-09T09:43:51+00:00">2026-12-09 09:43 UTC</span></div>
+      </div>
+      <div class="post-body"><strong>Как научить модель выбирать инструменты и исправлять ошибки</strong><br><br>В <a href="https://t.me/timeforcv/334" rel="nofollow noopener noreferrer">первой части</a> мы посмотрели, как изображения включают в Chain of Thought. Теперь разберём чуть более сложные варианты работы с ними, когда применяют внутреннюю награду, а также учат модель использовать операции, которых не было в обучении.<br><br><a href="https://arxiv.org/abs/2505.15966v1" rel="nofollow noopener noreferrer"><strong>Pixel Reasoner: Incentivizing Pixel-Space Reasoning with Curiosity-Driven Reinforcement Learning</strong></a><br><br>Авторы берут естественные сцены высокого разрешения, скриншоты веб-страниц и видео. Для обучения self-correction создают ошибочные траектории. То есть, сначала выбирают слишком крупные области или нерелевантные кадры, потом добавляют ошибочный ризонинг, а затем возвращаются к правильному ответу.<br><br>На RL к награде за правильный ответ добавляют curiosity reward и penalty.<br><br>• Penalty штрафует лишние вызовы инструментов сверх порога, который в экспериментах равен единице.<br><br>• Curiosity reward устроена посложнее. Для одного контекста генерируют несколько ответов и смотрят, в какой доле модель использовала визуальный инструмент. Если доля ниже 30%, вызов поощряется. Если модель уже часто использует инструмент для этого контекста, награды нет.<br><br>Идея — научить модель использовать инструменты, но не делать лишних вызовов. <br><br>Правда, не факт, что подход значительно лучше sparse-награды, с которой в других работах тоже удаётся обучить RL.<br><br>Доступны только CropImage и SelectFrames для видео. Бенчмарков тоже немного.<br><br><a href="https://arxiv.org/abs/2512.03746" rel="nofollow noopener noreferrer"><strong>Thinking with Programming Vision: Towards a Unified View for Thinking with Images</strong></a><strong><br></strong><br>Последняя работа, пожалуй, самая интересная. Для cold-start SFT собирают около 5000 multi-turn-примеров с рукописным текстом, OCR, таблицами, графиками и математикой. Пять типов задач: single-tool, multi-tool, multi-crop, error-handling и no-tool.<br><br>Авторы специально создают задачи, в которых без инструментов не обойтись: меняют ориентацию изображения или выбирают очень мелкий текст, который нельзя прочитать без кропа (меньше 0,01% от исходного изображения).<br><br>Для RL собирают датасет примерно из 40 тысяч примеров. Для каждого генерируют несколько траекторий, отбрасывают полностью верные и полностью неверные. Оставляют смешанные, где есть сигнал для обучения. В метаданных сохраняют нужные операции (rotate, flip, crop или ни одной).<br><br>Награда состоит из outcome reward, strategy reward и cost penalty. Outcome reward дают за правильный ответ и формат.<br><br>В strategy reward операции разделяют на required tools, предусмотренные при генерации примера, и suggested tools, которые модель находит сама. Required tools поощряют за правильное применение. Для crop учитывают совпадение с целевой областью, а за правильную последовательность дают бонус.<br><br>Suggested tools тоже могут быть полезны. Авторы сравнивают траектории с дополнительным инструментом и без него. Если он улучшает результат, использование инструмента поощряют. Модель не знает деления на required и suggested — оно нужно только для награды.<br><br>Cost penalty складывается из трёх штрафов: за избыточное число tool-call turns, за неправильно выбранную область изображения (вычисляется IoU, сравнивается с порогом) даже при правильном ответе и за ненужные изменения ориентации.<br><br>В результате модель объединяет несколько операций в один Python-скрипт, исправляет ошибки по runtime feedback и emergent tool use (освоение операций, которых не было в RL-обучении, вроде изменения контраста, яркости). При этом для работы с изображениями она использует Python-код, а не заранее заданные команды, вроде crop.<br><br>Ограничение, как обычно: результаты проверяли на узком наборе задач.<br><br>Во всех пяти работах используется стандартный рецепт Cold Start SFT + RL, но результат tool call — изображение, которое возвращается в контекст. Авторы модифицируют источники данных для первой стадии обучения, а также подбирают функцию награды для второй стадии. Хотя во многих работах используются узкие наборы бенчмарков, совокупно таким рецептом получается показать улучшение на достаточно обширном наборе, включающим в себя разные данные.<br><br><em>Разбор подготовил </em><tg-emoji emoji-id="5224192932302565805">❣</tg-emoji> <em>Михаил Конобеев </em><br><a href="https://t.me/+SSca5c9pEyszN2Uy" rel="nofollow noopener noreferrer"><u>CV Time</u></a><div class="media"><img class="media-img" loading="lazy" src="../../assets/media/thumbs/335_480.webp" srcset="../../assets/media/thumbs/335_480.webp 480w, ../../assets/media/335.jpg 1200w" sizes="(max-width: 768px) 100vw, 800px" alt="" data-post-id="335" data-image-index="0" /><img class="media-img" loading="lazy" src="../../assets/media/thumbs/336_480.webp" srcset="../../assets/media/thumbs/336_480.webp 480w, ../../assets/media/336.jpg 1200w" sizes="(max-width: 768px) 100vw, 800px" alt="" data-post-id="335" data-image-index="1" /></div></div>
+      <div class="actions">
+        <span>739 просмотров · 27 реакций</span>
+        <span class="action-links"><a href="https://t.me/timeforcv/335" target="_blank" rel="noopener">Открыть в Telegram</a> · <a href="../index.html">К списку постов</a> · <a href="./335.html">Ссылка на этот пост</a></span>
+      </div>
+    </article>
+
+    <div class="pager single-nav">
+      <a id="prevPost" class="nav-link disabled" href="#" style="visibility:hidden">← Более новый</a>
+      <a id="nextPost" class="nav-link" href="./334.html" style="visibility:visible">Более старый →</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>based on <a href="https://github.com/ml-brand/tg-to-gh-pages" target="_blank" rel="noopener">tg-to-gh-pages</a> (created by <a href="https://github.com/ml-brand" target="_blank" rel="noopener">ML Brand</a>)</span>
+        <a id="repoLink" href="https://github.com/ml-brand/tg-to-gh-pages" target="_blank" rel="noopener">Do the same with your channel.</a>
+        <span class="footer-links">
+          static copy ·
+          <a href="../../feed.xml" target="_blank" rel="noopener">RSS</a> ·
+          <a href="../../atom.xml" target="_blank" rel="noopener">Atom</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.__STATIC_POSTS = [{"id": 335, "media": [{"kind": "photo", "path": "../../assets/media/335.jpg", "thumb": "../../assets/media/thumbs/335_480.webp", "size": 94993, "mime": "image/jpeg", "name": null}, {"kind": "photo", "path": "../../assets/media/336.jpg", "thumb": "../../assets/media/thumbs/336_480.webp", "size": 69493, "mime": "image/jpeg", "name": null}]}];
+    window.__STATIC_META = {"title": "CV Time", "username": "timeforcv", "channel": "timeforcv", "last_sync_utc": "2026-12-09T21:44:19Z", "posts_count": 164, "last_seen_message_id": 336, "stats": {"new": 161, "updated": 163, "media_downloaded": 161}, "avatar": "assets/channel_avatar.jpg", "meta_schema_version": "1.0.0", "posts_schema_version": "1.0.0"};
+  </script>
+  <script src="../../common.js"></script>
+  <script src="../../static.js"></script>
+</body>
+</html>
